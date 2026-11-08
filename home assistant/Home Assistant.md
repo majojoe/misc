@@ -1,5 +1,17 @@
 # Home Assistant
 
+## OS
+
+Im Raspberry Pi Imager:
+
+Homeassistant wählen:
+
+`Other specific-purpose OS` → `Home automation` → `Home Assistant`
+
+![](img/2026-11-04-22-05-48-image.png)
+
+## EVCC
+
 Klicke auf die drei Punkte → Repositories
 Füge die Repository-URL ein und klicke auf Hinzufügen
 
