@@ -10,34 +10,87 @@ Homeassistant wählen:
 
 ![](img/2026-11-04-22-05-48-image.png)
 
+## Einrichtung
+
+Per Browser verbinden zu http://homeassistant.local
+
+Benutzerkonto und Basisdaten eingeben.
+
+## Argon ONE PI 4 V2
+
+### FAN Speed
+
+Um die Fan Speed einstellen zu können, müssen folgende Apps installiert werden:
+
+Einstellungen -> Apps -> App installieren
+
+Auf die 3 Punkte klicken -> Repositories -> Hinzufügen
+
+Die URL https://github.com/adamoutler/HassOSConfigurator eintragen.
+
+Einstellungen -> Apps -> App installieren -> *HassOS I2C Configurator* installieren.
+
+Die App darf nicht im gesicherten Modus ausgeführt werden, da diese vollen Zugriff auf das System benötigt. Der gesicherte Modus muss also ausgeschaltet werden.
+
+![](img/2026-11-08-22-48-41-image.png)
+
+Wenn im Log steht: This Configurator did it's job, ist alles gut gelaufen. Nun muss noch 2x rebootet werden (Nach jedem Reboot muss die App gestartet werden).
+
+Einstellungen -> Apps -> App installieren
+
+Auf die 3 Punkte klicken -> Repositories -> Hinzufügen
+
+Die URL https://github.com/adamoutler/HassOSArgonOneAddon eintragen.
+
+Einstellungen -> Apps -> App installieren -> *Argon One Active Cooling* installieren. 
+
 ## EVCC
 
-Klicke auf die drei Punkte → Repositories
-Füge die Repository-URL ein und klicke auf Hinzufügen
+Einstellungen -> Apps -> App installieren
 
-https://github.com/evcc-io/hassio-addon
+Auf die 3 Punkte klicken -> Repositories -> Hinzufügen
+
+Die URL https://github.com/evcc-io/hassio-addon eintragen.
 
 ![](img/2026-10-03-18-27-31-image.png)
 
-Nun evcc installieren.
+Einstellungen -> Apps -> App installieren -> *evcc* installieren.
 
 ## SSH installieren
 
-SSH App installieren
+Unter Einstellungen -> Apps -> App installieren -> Terminal& SSH 
+
+Die Ausgewählte App installieren.
+
+Folgende Schalter anschalten:
+
+- Automatische Updates einschalten 
+
+- Watchdog
+
+- Automatische Updates
+
+- In Seitenleiste anzeigen.
+
+Damit ist der Dienst aber noch nicht per ssh erreichbar. Nur über die Browser Konsole kann das Terminal angesprochen werden.
 
 ## HTTPS
 
-Schlüssel erzeugen (auf dem PC und auf den raspi kopieren):
+Schlüssel erzeugen:
 
+    apk update
+    apk add openssl
     openssl req -sha256 -newkey rsa:4096 -nodes -keyout /ssl/homeassistant.key -x509 -days 3650 -out /ssl/homeassistant.crt
-
-Zertifikat und Key per ssh auf das Target kopieren.
-
-Nach dem Kopieren den ssh Port in der Konfiguration der ssh App wieder zurücksetzen, so dass ein Login nicht mehr möglich ist.
 
 Nun muss das Zertifikat in den Netzwerkeinstellungen eingetragen werden.
 
-## SMA Wechselrichter hinzufügen
+![](img/2026-11-15-07-39-28-image.png)
+
+## EVCC konfigurieren
+
+Im EVCC Assistenten untenstehende Einstellungen einstellen.
+
+### SMA Wechselrichter hinzufügen
 
 Es muss immer der SMA Hybrid wechselrichter in der Liste ausgewählt werden.
 
@@ -96,35 +149,11 @@ loadpoints:
       delay: 30m              # Mindestnachlaufzeit / Verzögerung: 30 Minuten
 ```
 
-## HACS
-
-`https://github.com/hacs/addons` als repo hinzufügen
-
-- Nun die App HACS installieren und starten
-
-- Neustart von Home assistant
-
-- Unter Dienste und Geräte -> Integration hinzufügen
-
-- HACS hinzufügen
-
-- Alle Häkchen anklicken
-
-- Dem Link im Dialogfenster folgen (Login in github mit eigenem User)
-
-![](img/2026-10-11-09-59-05-image.png)
-
-- Im folgenden Dialog den Code eingeben.
-
-![](img/2026-10-11-09-59-45-image.png)
-
-![](img/2026-10-11-10-00-08-image.png)
-
-Nähere Informationen zum HACS Setup siehe: https://hacs.xyz/docs/use/configuration/basic/#to-set-up-the-hacs-integration
+## 
 
 ### EVCC Integration
 
-- In der Seitenleiste HACS wählen
+- Im Marketplace
 
 - nach *evcc - Solar Charging by marq24* suchen
 
@@ -137,3 +166,9 @@ Nähere Informationen zum HACS Setup siehe: https://hacs.xyz/docs/use/configurat
 ![](img/2026-10-27-22-13-06-image.png)
 
 ![](img/2026-10-27-22-13-31-image.png)
+
+## Stiebel Eltron WP
+
+Im Marketplace folgende Integration installieren:
+
+![](img/2026-11-22-21-13-17-image.png)
